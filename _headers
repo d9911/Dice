@@ -1,0 +1,5 @@
+/package.json
+  X-Robots-Tag: noindex, nofollow, nosnippet
+
+/package-lock.json
+  X-Robots-Tag: noindex, nofollow, nosnippet

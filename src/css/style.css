@@ -170,3 +170,129 @@ body.light-theme .logo-title {
 .roll.btn-outline-light:hover {
   color: var(--bg-color);
 }
+
+/* d9911 dark UI baseline: local, dependency-free, and motion-aware. */
+html {
+  background-color: var(--bg-color);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  accent-color: #90caf9;
+}
+
+body.light-theme {
+  color-scheme: light;
+}
+
+::selection {
+  background: rgba(144, 202, 249, 0.28);
+  color: #ffffff;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid #90caf9;
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #90caf9 #111722;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: #111722;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-width: 36px;
+  min-height: 36px;
+  border: 2px solid #111722;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #90caf9, #ce93d8);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #73e8f2, #c6a0ff);
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.game {
+  width: min(100% - 1.5rem, 920px);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.controls {
+  justify-content: center;
+}
+
+.controls .form-select {
+  width: auto;
+  min-width: 180px;
+}
+
+#themeToggle {
+  min-width: 38px;
+  min-height: 38px;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+@media (max-width: 576px) {
+  .logo-container {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .logo-title {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+
+  .controls {
+    width: min(100%, 320px);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .controls .form-select {
+    flex: 1 1 220px;
+    width: 100%;
+  }
+
+  .roll {
+    flex: 1 1 100%;
+  }
+
+  .dice-container {
+    gap: 12px;
+  }
+
+  .dice {
+    width: 88px;
+    height: 88px;
+  }
+}
