@@ -1,12 +1,20 @@
-[English](README.md) | Español | [Русский](README.ru.md)
-
 # Dice Roller
+
+<img src="src/img/dice.svg" alt="Dice Roller icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Bootstrap 5.1.3](https://img.shields.io/badge/Bootstrap-5.1.3-7952B3?logo=bootstrap&logoColor=white)
+![Random Web Crypto API](https://img.shields.io/badge/Random-Web%20Crypto%20API-2E7D32)
+![Input Device Motion](https://img.shields.io/badge/Input-Device%20Motion-555555)
+[![Check](https://github.com/d9911/Dice/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/Dice/actions/workflows/check.yml)
 
 Un lanzador de dados virtuales en el navegador con caras de dados animadas.
 
-## Dirección web
+**En línea:** [dice.d9911.org](https://dice.d9911.org/)
 
-[dice.d9911.org](https://dice.d9911.org/)
+![Interfaz de Dice Roller](docs/screenshot.png)
 
 ## Funciones
 
@@ -14,12 +22,6 @@ Un lanzador de dados virtuales en el navegador con caras de dados animadas.
 - Anima cada cara de dado después de un lanzamiento.
 - Puede activar un gesto de doble agitación en dispositivos móviles compatibles con HTTPS para lanzar los dados.
 - Ofrece temas claro y oscuro y traducciones de interfaz en inglés, español y ruso.
-
-## Uso
-
-1. Selecciona el número de dados.
-2. Elige **Lanzar dados**.
-3. Opcionalmente activa el control de agitación y agita dos veces un teléfono compatible.
 
 ## Ejecución local
 
@@ -46,10 +48,12 @@ package.json            dependencias de desarrollo y metadatos del paquete
 
 HTML, CSS, JavaScript, CSS de Bootstrap 5.1.3 mediante jsDelivr, Web Crypto API, Device Motion API y Web Storage API.
 
-## Licencia
-
-Los términos de distribución se indican en [LICENSE](LICENSE).
-
 ## Autor
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+
+## Licencia
+
+Lee los términos completos en [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

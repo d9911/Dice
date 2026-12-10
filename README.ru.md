@@ -1,12 +1,20 @@
-[English](README.md) | [Español](README.es.md) | Русский
-
 # Dice Roller
+
+<img src="src/img/dice.svg" alt="Dice Roller icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Bootstrap 5.1.3](https://img.shields.io/badge/Bootstrap-5.1.3-7952B3?logo=bootstrap&logoColor=white)
+![Random Web Crypto API](https://img.shields.io/badge/Random-Web%20Crypto%20API-2E7D32)
+![Input Device Motion](https://img.shields.io/badge/Input-Device%20Motion-555555)
+[![Check](https://github.com/d9911/Dice/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/Dice/actions/workflows/check.yml)
 
 Браузерный бросатель виртуальных игральных костей с анимированными гранями.
 
-## Веб-адрес
+**Онлайн:** [dice.d9911.org](https://dice.d9911.org/)
 
-[dice.d9911.org](https://dice.d9911.org/)
+![Интерфейс Dice Roller](docs/screenshot.png)
 
 ## Возможности
 
@@ -14,12 +22,6 @@
 - Анимирует каждую грань кости после броска.
 - Может включать жест двойного встряхивания для броска на поддерживаемых мобильных устройствах по HTTPS.
 - Поддерживает светлую и тёмную темы, а также английский, испанский и русский интерфейс.
-
-## Использование
-
-1. Выберите количество костей.
-2. Нажмите **Бросить кости**.
-3. При необходимости включите управление встряхиванием и дважды встряхните поддерживаемый телефон.
 
 ## Локальный запуск
 
@@ -46,10 +48,12 @@ package.json            зависимости разработки и мета�
 
 HTML, CSS, JavaScript, CSS Bootstrap 5.1.3 через jsDelivr, Web Crypto API, Device Motion API и Web Storage API.
 
-## Лицензия
-
-Условия распространения приведены в [LICENSE](LICENSE).
-
 ## Автор
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+
+## Лицензия
+
+Полные условия — в файле [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

@@ -37,7 +37,7 @@ function updateLanguageMenu() {
 	const name = selected.querySelector('span:nth-child(2)').textContent;
 	button.querySelector('.language-menu__flag').textContent = selected.dataset.flag;
 	button.querySelector('.language-menu__label').textContent = name;
-	button.setAttribute('aria-label', `${t('language')}: ${name}`);
+	button.querySelector('.language-menu__sr')?.replaceChildren(`${t('language')}: `);
 	document.querySelectorAll('.language-menu__option').forEach(option => option.setAttribute('aria-checked', String(option === selected)));
 }
 

@@ -1,12 +1,20 @@
-English | [Español](README.es.md) | [Русский](README.ru.md)
-
 # Dice Roller
+
+<img src="src/img/dice.svg" alt="Dice Roller icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Bootstrap 5.1.3](https://img.shields.io/badge/Bootstrap-5.1.3-7952B3?logo=bootstrap&logoColor=white)
+![Random Web Crypto API](https://img.shields.io/badge/Random-Web%20Crypto%20API-2E7D32)
+![Input Device Motion](https://img.shields.io/badge/Input-Device%20Motion-555555)
+[![Check](https://github.com/d9911/Dice/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/Dice/actions/workflows/check.yml)
 
 A browser-based virtual dice roller with animated dice faces.
 
-## Web address
+**Live:** [dice.d9911.org](https://dice.d9911.org/)
 
-[dice.d9911.org](https://dice.d9911.org/)
+![Dice Roller interface](docs/screenshot.png)
 
 ## Features
 
@@ -14,12 +22,6 @@ A browser-based virtual dice roller with animated dice faces.
 - Animates every dice face after a roll.
 - Can enable a double-shake gesture on supported HTTPS mobile devices to roll the dice.
 - Provides light and dark themes and English, Spanish, and Russian interface translations.
-
-## Usage
-
-1. Select the number of dice.
-2. Choose **Roll dice**.
-3. Optionally enable the shake control and shake a supported phone twice.
 
 ## Run locally
 
@@ -46,10 +48,12 @@ package.json            development dependencies and package metadata
 
 HTML, CSS, JavaScript, Bootstrap 5.1.3 CSS via jsDelivr, Web Crypto API, Device Motion API, and Web Storage API.
 
-## License
-
-Distribution terms are provided in [LICENSE](LICENSE).
-
 ## Author
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+
+## License
+
+Read the complete terms in [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
