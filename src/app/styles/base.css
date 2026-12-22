@@ -101,3 +101,16 @@ button {
     transition: none !important;
   }
 }
+
+@media (forced-colors: active) {
+  .panel::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .panel::after {
+    /* Panels set their own fill in later files. */
+    background: Canvas !important;
+    forced-color-adjust: none;
+  }
+}

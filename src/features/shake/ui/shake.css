@@ -67,3 +67,11 @@
     bottom: calc(100% + 6.25rem);
   }
 }
+
+@media (forced-colors: active) {
+  .shake__toggle[aria-pressed='true'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

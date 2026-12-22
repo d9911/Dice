@@ -42,3 +42,11 @@
   --die-pip: #c4176b;
   color-scheme: light;
 }
+
+/* The visitor asked the system for more contrast. */
+@media (prefers-contrast: more) {
+  :root[data-theme] {
+    --edge: var(--cyan);
+    --muted: var(--text);
+  }
+}

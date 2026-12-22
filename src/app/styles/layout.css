@@ -105,6 +105,8 @@
 }
 
 .footer__links {
+  /* Stays above the design spot. */
+  position: relative;
   display: flex;
   gap: 1.25rem;
 }

@@ -1,0 +1,39 @@
+.design-prompt {
+  position: relative;
+}
+
+/* Owner's shortcut, see src/features/design-prompt. It has no text and is hidden from assistive technology. */
+.design-spot {
+  display: block;
+  width: 130px;
+  height: 44px;
+  margin-block: -0.75rem;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.design-prompt__status {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: min(280px, 80vw);
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--edge);
+  background: var(--panel-raised);
+  color: var(--cyan);
+  translate: -50% 0;
+}
+
+.design-prompt__status:empty {
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .design-prompt__status {
+    left: 0;
+    translate: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { createDesignPrompt } from '../features/design-prompt/index.js';
 import { createDice } from '../features/dice/index.js';
 import { createLanguage } from '../features/language/index.js';
 import { createShake } from '../features/shake/index.js';
@@ -13,6 +14,7 @@ const language = createLanguage({
 });
 const theme = createTheme({ t: language.t });
 const shake = createShake({ t: language.t, onShake: dice.roll });
+createDesignPrompt({ t: language.t });
 
 language.apply();
 dice.roll();

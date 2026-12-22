@@ -51,6 +51,9 @@ export function createLanguageMenu({ root, onSelect, t }) {
     event.preventDefault();
     options[index].focus();
   });
+  root.addEventListener('focusout', ({ relatedTarget }) => {
+    if (relatedTarget && !root.contains(relatedTarget)) close();
+  });
   document.addEventListener('pointerdown', (event) => {
     if (!root.contains(event.target)) close();
   });

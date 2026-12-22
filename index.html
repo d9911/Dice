@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="src/features/shake/ui/shake.css" />
     <link rel="stylesheet" href="src/features/language/ui/language.css" />
     <link rel="stylesheet" href="src/features/theme/theme.css" />
+    <link rel="stylesheet" href="src/features/design-prompt/ui/design-prompt.css" />
     <script type="module" src="src/app/main.js"></script>
     <script type="application/ld+json">
       {
@@ -71,7 +72,7 @@
     <div class="page">
       <header class="header">
         <h1 class="header__title">Dice Roller</h1>
-        <nav class="header__controls" aria-label="Interface settings">
+        <nav class="header__controls" aria-label="Настройки отображения" data-i18n-aria="displaySettings">
           <div class="language" data-language-menu>
             <button class="language__trigger panel" id="language-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-list">
               <span class="visually-hidden" data-menu-prefix>Язык: </span>
@@ -136,6 +137,10 @@
 
       <footer class="footer">
         <span data-i18n="footer">Виртуальные кости работают локально в браузере.</span>
+        <span class="design-prompt">
+          <span class="design-spot" data-design-spot aria-hidden="true"></span>
+          <span class="design-prompt__status" role="status" data-design-status></span>
+        </span>
         <span class="footer__links">
           <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
           <a href="https://github.com/d9911/Dice">GitHub</a>

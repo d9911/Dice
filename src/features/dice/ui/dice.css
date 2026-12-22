@@ -219,3 +219,18 @@
 .roll:active::before {
   transform: none;
 }
+
+/* Windows high contrast mode replaces backgrounds, so states need system colours. */
+@media (forced-colors: active) {
+  .count__option input:checked + span,
+  .roll {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .roll::before,
+  .roll::after {
+    content: none;
+  }
+}
