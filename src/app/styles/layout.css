@@ -1,0 +1,136 @@
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1rem, 3vh, 2rem);
+  width: min(100% - 2rem, 960px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+
+.header {
+  /* The language list opens over the stage. */
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow:
+    2px 0 var(--magenta),
+    -2px 0 var(--cyan);
+}
+
+:root[data-theme='light'] .header__title {
+  text-shadow: none;
+}
+
+.header__controls {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  --cut: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vh, 3rem);
+  width: 100%;
+  min-height: clamp(320px, 56vh, 520px);
+  padding: 2.5rem 1rem 4.5rem;
+}
+
+.stage__floor {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  overflow: hidden;
+  clip-path: var(--shape);
+}
+
+.stage__floor::before {
+  position: absolute;
+  inset: 45% -60% -40%;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 48px 100%;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: top;
+  mask-image: linear-gradient(transparent, #000 45%);
+  content: '';
+}
+
+/* The dock overlaps the lower edge of the stage. */
+.dock {
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  width: min(100% - 3rem, 700px);
+  margin-top: -2.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.dock::after {
+  background: var(--panel-raised);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer a {
+  color: var(--cyan);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 1.25rem, 960px);
+  }
+
+  .stage {
+    --cut: 22px;
+    padding: 2rem 0.5rem 3.75rem;
+  }
+
+  .dock {
+    grid-template-columns: 1fr auto;
+    width: calc(100% - 1.25rem);
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  .dock .count {
+    grid-column: 1 / -1;
+  }
+}

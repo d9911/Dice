@@ -1,116 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru" data-theme="dark">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link
-			href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
-			rel="stylesheet"
-		/>
-		<title>Dice Roller — виртуальные игральные кости</title>
-		<link rel="stylesheet" href="src/css/style.css" />
-		<script defer src="src/script/app.js"></script>
-	  <meta name="description" content="Бросайте виртуальные игральные кости в браузере без установки приложения." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#080b12" />
-  <meta name="color-scheme" content="dark light" />
-  <link rel="canonical" href="https://dice.d9911.org/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dice Roller — виртуальные игральные кости" />
-  <meta property="og:description" content="Бросайте виртуальные игральные кости в браузере без установки приложения." />
-  <meta property="og:url" content="https://dice.d9911.org/" />
-  <meta property="og:image" content="https://dice.d9911.org/src/img/icon-512.png" />
-  <meta property="og:image:alt" content="Dice Roller logo" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Dice Roller — виртуальные игральные кости" />
-  <meta name="twitter:description" content="Бросайте виртуальные игральные кости в браузере без установки приложения." />
-  <meta name="twitter:image" content="https://dice.d9911.org/src/img/icon-512.png" />
-  <link rel="icon" type="image/svg+xml" href="src/img/dice.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="src/img/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="src/img/apple-touch-icon.png" />
-  <link rel="manifest" href="src/manifest.webmanifest" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Dice Roller",
-      "url": "https://dice.d9911.org/",
-      "description": "Бросайте виртуальные игральные кости в браузере без установки приложения.",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "inLanguage": [
-        "ru"
-      ],
-      "isAccessibleForFree": true
-    }
-  </script>
-	</head>
-	<body>
-		<main class="game" id="main-content">
-		<header class="app-header">
-		<div class="logo-container">
-			<img
-				src="src/img/square.svg"
-				alt="Dice Logo"
-				class="logo"
-				onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-			/>
-			<span class="logo-emoji" style="display: none; font-size: 50px">🎲</span>
-			<h1 class="logo-title" data-i18n="title">Dice Roller</h1>
-		</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dice Roller — виртуальные игральные кости</title>
+    <meta name="description" content="Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона." />
+    <meta name="author" content="Denis Gutsuliak" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#070b18" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://dice.d9911.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dice Roller" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:title" content="Dice Roller — виртуальные игральные кости" />
+    <meta
+      property="og:description"
+      content="Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона."
+    />
+    <meta property="og:url" content="https://dice.d9911.org/" />
+    <meta property="og:image" content="https://dice.d9911.org/src/img/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Dice Roller logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@DenisG991" />
+    <meta name="twitter:title" content="Dice Roller — виртуальные игральные кости" />
+    <meta
+      name="twitter:description"
+      content="Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона."
+    />
+    <meta name="twitter:image" content="https://dice.d9911.org/src/img/icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="src/img/dice.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="src/img/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="src/img/apple-touch-icon.png" />
+    <link rel="manifest" href="src/manifest.webmanifest" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/dice/ui/dice.css" />
+    <link rel="stylesheet" href="src/features/shake/ui/shake.css" />
+    <link rel="stylesheet" href="src/features/language/ui/language.css" />
+    <link rel="stylesheet" href="src/features/theme/theme.css" />
+    <script type="module" src="src/app/main.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Dice Roller",
+        "url": "https://dice.d9911.org/",
+        "description": "Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "inLanguage": ["ru", "en", "es"],
+        "isAccessibleForFree": true,
+        "image": "https://dice.d9911.org/src/img/icon-512.png",
+        "author": {
+          "@type": "Person",
+          "name": "Denis Gutsuliak",
+          "url": "https://d9911.org/",
+          "sameAs": ["https://github.com/d9911", "https://t.me/d9911"]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="header__title">Dice Roller</h1>
+        <nav class="header__controls" aria-label="Interface settings">
+          <div class="language" data-language-menu>
+            <button class="language__trigger panel" id="language-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-list">
+              <span class="visually-hidden" data-menu-prefix>Язык: </span>
+              <span data-menu-label>Русский</span>
+              <svg class="language__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+            </button>
+            <div class="language__list panel" id="language-list" role="menu" aria-labelledby="language-button" hidden>
+              <button class="language__option" type="button" role="menuitemradio" aria-checked="false" data-language="en" lang="en">English</button>
+              <button class="language__option" type="button" role="menuitemradio" aria-checked="false" data-language="es" lang="es">Español</button>
+              <button class="language__option" type="button" role="menuitemradio" aria-checked="true" data-language="ru" lang="ru">Русский</button>
+            </div>
+          </div>
+          <button class="theme-toggle panel" type="button" aria-label="Включить светлую тему" data-theme-toggle>
+            <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z" /></svg>
+            <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5" />
+              <path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59" />
+            </svg>
+          </button>
+        </nav>
+      </header>
 
-		<nav class="interface-controls" aria-label="Interface settings">
-			<label class="visually-hidden" for="languageSelect" data-i18n="language">Язык</label>
-			<select id="languageSelect" class="language-select--native" tabindex="-1" hidden>
-				<option value="ru">RU</option><option value="en">EN</option><option value="es">ES</option>
-			</select>
-			<div class="language-menu">
-				<button class="language-menu__trigger" id="language-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list"><span class="language-menu__flag" aria-hidden="true">RU</span><span class="language-menu__sr">Язык: </span><span class="language-menu__label">Русский</span><svg class="language-menu__chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5832 6.00002L7.99657 8.58669L5.4099 6.00002C5.1499 5.74002 4.7299 5.74002 4.4699 6.00002C4.2099 6.26002 4.2099 6.68002 4.4699 6.94002L7.5299 10C7.7899 10.26 8.2099 10.26 8.4699 10L11.5299 6.94002C11.7899 6.68002 11.7899 6.26002 11.5299 6.00002C11.2699 5.74669 10.8432 5.74002 10.5832 6.00002Z" fill="currentColor" /></svg></button>
-				<div class="language-menu__panel" id="language-menu-list" role="menu" aria-labelledby="language-menu-button" hidden>
-					<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="en" data-flag="EN"><span class="language-menu__flag" aria-hidden="true">EN</span><span>English</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
-					<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="es" data-flag="ES"><span class="language-menu__flag" aria-hidden="true">ES</span><span>Español</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
-					<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="true" data-language="ru" data-flag="RU"><span class="language-menu__flag" aria-hidden="true">RU</span><span>Русский</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
-				</div>
-			</div>
-			<button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему"></button>
-		</nav>
-		</header>
+      <main class="game">
+        <section class="stage panel" aria-label="Результат броска" data-i18n-aria="result">
+          <div class="stage__floor" aria-hidden="true"></div>
+          <div class="dice-tray" data-dice-tray aria-hidden="true"></div>
+          <p class="score" role="status">
+            <span class="score__formula" data-dice-formula></span>
+            <strong class="score__total" data-dice-total></strong>
+          </p>
+        </section>
 
-		<section class="controls" aria-label="Управление броском" data-i18n-aria="controls">
-			<div class="controls__primary">
-				<label class="visually-hidden" for="diceCount" data-i18n="diceCount">Количество кубиков</label>
-				<select id="diceCount" class="form-select" aria-label="Количество кубиков" data-i18n-aria="diceCount">
-					<option value="2" data-count="2">2 кубика</option>
-					<option value="3" data-count="3">3 кубика</option>
-					<option value="4" data-count="4">4 кубика</option>
-					<option value="5" data-count="5">5 кубиков</option>
-				</select>
-				<div class="controls__actions">
-					<button class="roll" type="button" data-i18n="roll">Бросить кости</button>
-					<div class="motion-control">
-						<button
-							id="motionToggle"
-							class="motion-toggle"
-							type="button"
-							aria-pressed="false"
-							aria-describedby="motionStatus"
-						>
-							<svg viewBox="0 0 24 24" aria-hidden="true">
-								<rect x="7" y="3" width="10" height="18" rx="2" />
-								<path d="M10 6h4M11 18h2M4 8c-1.3 2.7-1.3 5.3 0 8M20 8c1.3 2.7 1.3 5.3 0 8" />
-							</svg>
-							<span class="visually-hidden" data-motion-label>Включить встряхивание</span>
-						</button>
-						<p id="motionStatus" class="motion-status" role="status" aria-live="polite">
-							Включите функцию и дважды встряхните телефон
-						</p>
-					</div>
-				</div>
-			</div>
-		</section>
-		<div class="dice-container" role="status" aria-live="polite" aria-label="Результат броска" data-i18n-aria="result"></div>
-		<footer class="app-footer"><span data-i18n="footer">Виртуальные кости работают локально в браузере.</span><a href="https://d9911.org/">d9911.org</a></footer>
-		</main>
-	</body>
+        <form class="dock panel" aria-label="Управление броском" data-i18n-aria="controls" data-dice-form>
+          <fieldset class="count">
+            <legend class="count__legend" data-i18n="diceCount">Количество кубиков</legend>
+            <div class="count__options">
+              <label class="count__option"><input type="radio" name="count" value="2" checked /><span>2</span></label>
+              <label class="count__option"><input type="radio" name="count" value="3" /><span>3</span></label>
+              <label class="count__option"><input type="radio" name="count" value="4" /><span>4</span></label>
+              <label class="count__option"><input type="radio" name="count" value="5" /><span>5</span></label>
+            </div>
+          </fieldset>
+          <button class="roll" type="submit" data-i18n="roll">Бросить кости</button>
+          <div class="shake">
+            <button
+              class="shake__toggle"
+              type="button"
+              aria-label="Включить встряхивание"
+              aria-pressed="false"
+              aria-describedby="shake-status"
+              data-shake-toggle
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="2" />
+                <path d="M10 6h4M11 18h2M4 8c-1.3 2.7-1.3 5.3 0 8M20 8c1.3 2.7 1.3 5.3 0 8" />
+              </svg>
+            </button>
+            <p class="shake__status" id="shake-status" role="status" data-shake-status>Включите функцию и дважды встряхните телефон</p>
+          </div>
+        </form>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer">Виртуальные кости работают локально в браузере.</span>
+        <span class="footer__links">
+          <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
+          <a href="https://github.com/d9911/Dice">GitHub</a>
+        </span>
+      </footer>
+    </div>
+  </body>
 </html>
