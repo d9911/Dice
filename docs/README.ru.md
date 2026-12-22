@@ -17,7 +17,7 @@
 
 ## Возможности
 
-- Бросает от двух до пяти шестигранных костей с помощью `crypto.getRandomValues()`.
+- Бросает от одной до шести шестигранных костей с помощью `crypto.getRandomValues()`.
 - Вращает трёхмерные кости и показывает сумму броска.
 - Может включать жест двойного встряхивания для броска на поддерживаемых мобильных устройствах по HTTPS.
 - Поддерживает светлую и тёмную темы, а также английский, испанский и русский интерфейс.
@@ -47,7 +47,7 @@ src/                      код приложения
     city/                 город из линий на фоне
     language/             domain, locales, ui
     theme/
-  shared/                 доступ к localStorage
+  shared/                 доступ к localStorage, текущий год
   img/                    иконки
   fonts/                  шрифт Tektur (SIL OFL 1.1)
 ```
@@ -60,7 +60,7 @@ HTML, CSS, JavaScript, Web Crypto API, Device Motion API и Web Storage API.
 
 ## Автор
 
-Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2021–2026.
 
 ## Лицензия
 

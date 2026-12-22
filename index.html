@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dice Roller — виртуальные игральные кости</title>
-    <meta name="description" content="Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона." />
+    <meta name="description" content="Бросайте от одной до шести игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона." />
     <meta name="author" content="Denis Gutsuliak" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#070b18" />
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Dice Roller — виртуальные игральные кости" />
     <meta
       property="og:description"
-      content="Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона."
+      content="Бросайте от одной до шести игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона."
     />
     <meta property="og:url" content="https://dice.d9911.org/" />
     <meta property="og:image" content="https://dice.d9911.org/src/img/icon-512.png" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="Dice Roller — виртуальные игральные кости" />
     <meta
       name="twitter:description"
-      content="Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона."
+      content="Бросайте от одной до шести игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона."
     />
     <meta name="twitter:image" content="https://dice.d9911.org/src/img/icon-512.png" />
     <link rel="icon" type="image/svg+xml" href="src/img/dice.svg" />
@@ -53,12 +53,13 @@
         "@type": "WebApplication",
         "name": "Dice Roller",
         "url": "https://dice.d9911.org/",
-        "description": "Бросайте от двух до пяти игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона.",
+        "description": "Бросайте от одной до шести игральных костей в браузере: 3D-анимация, сумма броска и бросок встряхиванием телефона.",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "inLanguage": ["ru", "en", "es"],
         "isAccessibleForFree": true,
+        "dateCreated": "2021-11-19",
         "image": "https://dice.d9911.org/src/img/icon-512.png",
         "author": {
           "@type": "Person",
@@ -110,10 +111,12 @@
           <fieldset class="count">
             <legend class="count__legend" data-i18n="diceCount">Количество кубиков</legend>
             <div class="count__options">
+              <label class="count__option"><input type="radio" name="count" value="1" /><span>1</span></label>
               <label class="count__option"><input type="radio" name="count" value="2" checked /><span>2</span></label>
               <label class="count__option"><input type="radio" name="count" value="3" /><span>3</span></label>
               <label class="count__option"><input type="radio" name="count" value="4" /><span>4</span></label>
               <label class="count__option"><input type="radio" name="count" value="5" /><span>5</span></label>
+              <label class="count__option"><input type="radio" name="count" value="6" /><span>6</span></label>
             </div>
           </fieldset>
           <button class="roll" type="submit" data-i18n="roll">Бросить кости</button>
@@ -137,14 +140,22 @@
       </main>
 
       <footer class="footer">
-        <span data-i18n="footer">Виртуальные кости работают локально в браузере.</span>
+        <p class="footer__years">
+          <span class="visually-hidden" data-i18n="developed">Годы разработки:</span>
+          <time datetime="2021">2021</time>–<time datetime="2026" data-current-year>2026</time>
+        </p>
         <span class="design-prompt">
-          <span class="design-spot" data-design-spot aria-hidden="true"></span>
+          <span class="design-spot" data-design-spot aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8 8 3h13v13l-5 5H3z" />
+              <path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" />
+            </svg>
+          </span>
           <span class="design-prompt__status" role="status" data-design-status></span>
         </span>
         <span class="footer__links">
-          <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
           <a href="https://github.com/d9911/Dice">GitHub</a>
+          <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
         </span>
       </footer>
     </div>

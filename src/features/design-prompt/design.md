@@ -89,6 +89,7 @@ Use these variables everywhere. The `--die-*` group belongs to the dice; rename 
 - One screen, up to 960px wide: header, stage, footer.
 - The stage is the largest panel: a pane of dark glass, `--panel` at 62%, so the city behind the page shows through.
 - The control dock is narrower than the stage and overlaps its lower edge by 2.5rem. This is the only overlap.
+- Footer in three columns `1fr auto 1fr`: years of the project on the left, a small line icon of the subject in `--cyan` in the middle, links and the author on the right.
 - Below 640px the dock becomes two rows; nothing scrolls sideways at 320px.
 
 ## Background: a city of lines

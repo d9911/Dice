@@ -17,7 +17,7 @@ Un lanzador de dados virtuales en el navegador con caras de dados animadas.
 
 ## Funciones
 
-- Lanza de dos a cinco dados de seis caras mediante `crypto.getRandomValues()`.
+- Lanza de uno a seis dados de seis caras mediante `crypto.getRandomValues()`.
 - Hace girar dados 3D y muestra la suma del lanzamiento.
 - Puede activar un gesto de doble agitación en dispositivos móviles compatibles con HTTPS para lanzar los dados.
 - Ofrece temas claro y oscuro y traducciones de interfaz en inglés, español y ruso.
@@ -47,7 +47,7 @@ src/                      código de la aplicación
     city/                 la ciudad de líneas del fondo
     language/             domain, locales, ui
     theme/
-  shared/                 acceso a localStorage
+  shared/                 acceso a localStorage, año actual
   img/                    iconos
   fonts/                  fuente Tektur (SIL OFL 1.1)
 ```
@@ -60,7 +60,7 @@ HTML, CSS, JavaScript, Web Crypto API, Device Motion API y Web Storage API.
 
 ## Autor
 
-Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2021–2026.
 
 ## Licencia
 

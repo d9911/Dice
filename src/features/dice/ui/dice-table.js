@@ -27,7 +27,8 @@ export function createDiceTable({ tray, formula, total }) {
       settleTimer = setTimeout(
         () => {
           tray.classList.remove('is-rolling');
-          formula.textContent = `${roll.values.join(' + ')} =`;
+          // A single die needs no sum.
+          formula.textContent = roll.values.length > 1 ? `${roll.values.join(' + ')} =` : '';
           total.textContent = roll.total;
         },
         reducedMotion ? 0 : ROLL_DURATION_MS,

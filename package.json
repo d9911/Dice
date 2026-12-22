@@ -1,7 +1,7 @@
 {
   "name": "dice_game_js",
   "version": "2.0.0",
-  "description": "Roll two to five dice in your browser: 3D animation, the sum of the roll, and shake-to-roll on phones.",
+  "description": "Roll one to six dice in your browser: 3D animation, the sum of the roll, and shake-to-roll on phones.",
   "type": "module",
   "scripts": {
     "dev": "npx wrangler dev",

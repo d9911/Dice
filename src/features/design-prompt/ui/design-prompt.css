@@ -2,22 +2,27 @@
   position: relative;
 }
 
-/* Owner's shortcut, see src/features/design-prompt: a lone window of the city. Hidden from assistive technology. */
+/* Owner's shortcut, see src/features/design-prompt: the die in the footer. Hidden from assistive technology. */
 .design-spot {
   display: grid;
-  width: 60px;
+  width: 44px;
   height: 44px;
-  margin-block: -0.75rem;
   place-items: center;
   touch-action: manipulation;
   user-select: none;
 }
 
-.design-spot::before {
-  width: 8px;
-  height: 2px;
-  background: var(--edge);
-  content: '';
+.design-spot svg {
+  width: 24px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.design-spot path + path {
+  stroke-linecap: round;
+  stroke-width: 2.6;
 }
 
 .design-prompt__status {
@@ -37,11 +42,4 @@
 
 .design-prompt__status:empty {
   visibility: hidden;
-}
-
-@media (max-width: 640px) {
-  .design-prompt__status {
-    left: 0;
-    translate: none;
-  }
 }

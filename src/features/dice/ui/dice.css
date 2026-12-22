@@ -9,12 +9,27 @@
   min-height: var(--die);
 }
 
+.dice-tray[data-count='1'] {
+  --die: clamp(112px, 34vw, 160px);
+}
+
 .dice-tray[data-count='4'] {
   --die: clamp(72px, 22vw, 116px);
 }
 
 .dice-tray[data-count='5'] {
   --die: clamp(60px, 18vw, 104px);
+}
+
+.dice-tray[data-count='6'] {
+  --die: clamp(60px, 18vw, 96px);
+}
+
+@media (max-width: 860px) {
+  /* Two rows of three instead of four and two. */
+  .dice-tray[data-count='6'] {
+    max-width: calc(var(--die) * 4);
+  }
 }
 
 @media (max-width: 640px) {
@@ -103,6 +118,10 @@
   opacity: 0.25;
 }
 
+.score__formula:empty {
+  display: none;
+}
+
 .score__formula {
   color: var(--muted);
   font-size: clamp(1rem, 4.5vw, 1.35rem);
@@ -132,7 +151,7 @@
 
 .count__options {
   display: grid;
-  grid-template-columns: repeat(4, minmax(48px, 1fr));
+  grid-template-columns: repeat(6, minmax(40px, 1fr));
   border: 1px solid var(--edge);
 }
 

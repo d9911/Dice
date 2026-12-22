@@ -17,7 +17,7 @@ A browser-based virtual dice roller with animated dice faces.
 
 ## Features
 
-- Rolls from two to five six-sided dice using `crypto.getRandomValues()`.
+- Rolls from one to six six-sided dice using `crypto.getRandomValues()`.
 - Tumbles 3D dice and shows the sum of the roll.
 - Can enable a double-shake gesture on supported HTTPS mobile devices to roll the dice.
 - Provides light and dark themes and English, Spanish, and Russian interface translations.
@@ -47,7 +47,7 @@ src/                      application code
     city/                 the line city behind the page
     language/             domain, locales, ui
     theme/
-  shared/                 localStorage access
+  shared/                 localStorage access, current year
   img/                    icons
   fonts/                  Tektur font (SIL OFL 1.1)
 ```
@@ -60,7 +60,7 @@ HTML, CSS, JavaScript, Web Crypto API, Device Motion API, and Web Storage API.
 
 ## Author
 
-Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2021–2026.
 
 ## License
 

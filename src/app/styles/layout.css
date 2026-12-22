@@ -101,20 +101,28 @@
   background: var(--panel-raised);
 }
 
+/* Years on the left, the mark in the middle, the author on the right. Side columns are equal, so the mark is centred. */
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.footer__years {
+  margin: 0;
+  color: var(--text);
 }
 
 .footer__links {
   /* Stays above the design spot. */
   position: relative;
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 1.25rem;
 }
 
 .footer a {
