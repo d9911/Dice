@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="src/app/styles/tokens.css" />
     <link rel="stylesheet" href="src/app/styles/base.css" />
     <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/city/ui/city.css" />
     <link rel="stylesheet" href="src/features/dice/ui/dice.css" />
     <link rel="stylesheet" href="src/features/shake/ui/shake.css" />
     <link rel="stylesheet" href="src/features/language/ui/language.css" />
@@ -69,6 +70,7 @@
     </script>
   </head>
   <body>
+    <svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-city></svg>
     <div class="page">
       <header class="header">
         <h1 class="header__title">Dice Roller</h1>
@@ -97,7 +99,6 @@
 
       <main class="game">
         <section class="stage panel" aria-label="Результат броска" data-i18n-aria="result">
-          <div class="stage__floor" aria-hidden="true"></div>
           <div class="dice-tray" data-dice-tray aria-hidden="true"></div>
           <p class="score" role="status">
             <span class="score__formula" data-dice-formula></span>

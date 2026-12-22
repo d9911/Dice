@@ -59,24 +59,30 @@
   padding: 2.5rem 1rem 4.5rem;
 }
 
-.stage__floor {
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  overflow: hidden;
-  clip-path: var(--shape);
+/* A pane of dark glass over the city: the frame is a ring, so the fill can be translucent. */
+.stage::before {
+  --c: var(--cut);
+  clip-path: polygon(
+    evenodd,
+    var(--c) 0,
+    100% 0,
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    0 100%,
+    0 var(--c),
+    var(--c) 0,
+    calc(var(--c) + 0.5px) 1px,
+    calc(100% - 1px) 1px,
+    calc(100% - 1px) calc(100% - var(--c) - 0.5px),
+    calc(100% - var(--c) - 0.5px) calc(100% - 1px),
+    1px calc(100% - 1px),
+    1px calc(var(--c) + 0.5px),
+    calc(var(--c) + 0.5px) 1px
+  );
 }
 
-.stage__floor::before {
-  position: absolute;
-  inset: 45% -60% -40%;
-  background:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 48px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 48px 100%;
-  transform: perspective(420px) rotateX(58deg);
-  transform-origin: top;
-  mask-image: linear-gradient(transparent, #000 45%);
-  content: '';
+.stage::after {
+  background: color-mix(in srgb, var(--panel) 62%, transparent);
 }
 
 /* The dock overlaps the lower edge of the stage. */

@@ -87,9 +87,21 @@ Use these variables everywhere. The `--die-*` group belongs to the dice; rename 
 ## Layout
 
 - One screen, up to 960px wide: header, stage, footer.
-- The stage is the largest panel. Behind the object lies a grid floor in perspective that fades towards the horizon.
+- The stage is the largest panel: a pane of dark glass, `--panel` at 62%, so the city behind the page shows through.
 - The control dock is narrower than the stage and overlaps its lower edge by 2.5rem. This is the only overlap.
 - Below 640px the dock becomes two rows; nothing scrolls sideways at 320px.
+
+## Background: a city of lines
+
+One SVG fixed behind the page, drawn by a small script and the same on every visit. It has only 1px lines, no fills except the page colour, no images.
+
+- `viewBox="0 0 1600 900"`, `preserveAspectRatio="xMidYMid slice"`, and `vector-effect: non-scaling-stroke` on every path, so it covers any screen with crisp lines.
+- The horizon is at y = 440, behind the main object.
+- Two rows of buildings stand on the horizon side by side: far (24 to 58 units wide, up to 400 high, 50% opacity) and near (54 to 108 wide, up to 330 high). A seeded random generator picks the sizes. Heights are multiplied by `0.2 + 0.8 * distance from the centre`, so the middle stays low and free.
+- Walls are filled with `--bg` and outlined with `--edge`. Roofs alternate: flat, one cut corner like the panels, a step, a mast.
+- About 30% of the near windows are lit: 6-unit strokes in `--cyan` at 40% opacity.
+- Below the horizon run the streets in `--grid`: avenues from one vanishing point every 200 units, and cross streets at `horizon + (900 - horizon) / n`.
+- The city does not move and is hidden from assistive technology, in forced colours, in high contrast and in print.
 
 ## Components
 
@@ -123,26 +135,6 @@ Use these variables everywhere. The `--die-*` group belongs to the dice; rename 
   inset: 1px;
   z-index: -2;
   background: var(--panel);
-}
-
-.stage__floor {
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  overflow: hidden;
-  clip-path: var(--shape);
-}
-
-.stage__floor::before {
-  position: absolute;
-  inset: 45% -60% -40%;
-  background:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 48px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 48px 100%;
-  transform: perspective(420px) rotateX(58deg);
-  transform-origin: top;
-  mask-image: linear-gradient(transparent, #000 45%);
-  content: '';
 }
 ```
 

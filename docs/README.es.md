@@ -44,6 +44,7 @@ src/                      código de la aplicación
   features/
     dice/                 domain → infrastructure → ui
     shake/                domain → infrastructure → ui
+    city/                 la ciudad de líneas del fondo
     language/             domain, locales, ui
     theme/
   shared/                 acceso a localStorage

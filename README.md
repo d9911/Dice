@@ -44,6 +44,7 @@ src/                      application code
   features/
     dice/                 domain → infrastructure → ui
     shake/                domain → infrastructure → ui
+    city/                 the line city behind the page
     language/             domain, locales, ui
     theme/
   shared/                 localStorage access

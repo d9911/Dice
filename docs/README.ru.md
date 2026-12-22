@@ -44,6 +44,7 @@ src/                      код приложения
   features/
     dice/                 domain → infrastructure → ui
     shake/                domain → infrastructure → ui
+    city/                 город из линий на фоне
     language/             domain, locales, ui
     theme/
   shared/                 доступ к localStorage

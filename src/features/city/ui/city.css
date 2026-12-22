@@ -1,0 +1,39 @@
+.city {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--edge);
+  pointer-events: none;
+}
+
+.city path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* The walls are filled, so a near building hides the one behind it. */
+.city__far {
+  fill: var(--bg);
+  opacity: 0.5;
+}
+
+.city__near {
+  fill: var(--bg);
+}
+
+.city__windows {
+  stroke: var(--cyan);
+  opacity: 0.4;
+}
+
+.city__streets {
+  stroke: var(--grid);
+}
+
+@media (forced-colors: active), (prefers-contrast: more), print {
+  .city {
+    display: none;
+  }
+}
